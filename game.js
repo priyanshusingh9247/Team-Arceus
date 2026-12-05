@@ -258,7 +258,7 @@ class JamDropMode {
           if (h.state !== 'playing') return;
         } else {
           const base = item.type === 'gold' ? 250 : item.type === 'violet' ? 130 : 100;
-          const color = item.type === 'gold' ? '#fbbf24' : item.type === 'violet' ? '#a78bfa' : '#22d3ee';
+          const color = item.type === 'gold' ? '#facc15' : item.type === 'violet' ? '#fde047' : '#22c55e';
           h.addScore(base, item.x, paddleTop - 12, color, item.type === 'gold');
         }
         continue;
@@ -277,9 +277,9 @@ class JamDropMode {
       ctx.save();
       ctx.translate(item.x, item.y);
       if (item.type === 'glitch') {
-        ctx.shadowColor = '#ff4d8d';
+        ctx.shadowColor = '#ef4444';
         ctx.shadowBlur = 14;
-        ctx.fillStyle = '#ff3b7f';
+        ctx.fillStyle = '#ef4444';
         ctx.beginPath();
         ctx.moveTo(0, -item.r);
         ctx.lineTo(item.r, 0);
@@ -287,7 +287,7 @@ class JamDropMode {
         ctx.lineTo(-item.r, 0);
         ctx.closePath();
         ctx.fill();
-        ctx.strokeStyle = '#ffd1e1';
+        ctx.strokeStyle = '#fef08a';
         ctx.lineWidth = 2;
         ctx.beginPath();
         ctx.moveTo(-5, -5);
@@ -297,14 +297,14 @@ class JamDropMode {
         ctx.stroke();
       } else {
         const isGold = item.type === 'gold';
-        const color = isGold ? '#fbbf24' : item.type === 'violet' ? '#a78bfa' : '#22d3ee';
+        const color = isGold ? '#facc15' : item.type === 'violet' ? '#fde047' : '#22c55e';
         ctx.shadowColor = color;
         ctx.shadowBlur = isGold ? 18 : 14;
         ctx.fillStyle = color;
         ctx.beginPath();
         ctx.arc(0, 0, item.r, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = isGold ? '#fffbeb' : '#ffffff';
+        ctx.fillStyle = '#050505';
         ctx.font = '700 13px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
@@ -496,7 +496,7 @@ class CircuitMode {
     if (this.recomputePower()) {
       const cx = originX + col * cell + cell / 2;
       const cy = originY + row * cell + cell / 2;
-      this.host.addScore(450, cx, cy - 12, '#fbbf24', true);
+      this.host.addScore(450, cx, cy - 12, '#facc15', true);
       this.host.sound.playChord();
       this.solveDelay = 0.42;
     }
@@ -519,20 +519,20 @@ class CircuitMode {
     const sx = originX - 28;
     const sy = originY + this.sourceRow * cell + cell / 2;
     ctx.save();
-    ctx.strokeStyle = '#22d3ee';
+    ctx.strokeStyle = '#facc15';
     ctx.lineWidth = 5;
-    ctx.shadowColor = '#22d3ee';
+    ctx.shadowColor = '#facc15';
     ctx.shadowBlur = 12;
     ctx.beginPath();
     ctx.moveTo(sx + 12, sy);
     ctx.lineTo(originX, sy);
     ctx.stroke();
 
-    ctx.fillStyle = '#22d3ee';
+    ctx.fillStyle = '#facc15';
     ctx.beginPath();
     ctx.arc(sx, sy, 15, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#080810';
+    ctx.fillStyle = '#050505';
     ctx.font = '700 14px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -543,20 +543,20 @@ class CircuitMode {
     const tx = originX + boardW + 28;
     const ty = originY + this.targetRow * cell + cell / 2;
     ctx.save();
-    ctx.strokeStyle = solved ? '#34d399' : '#ff4d8d';
+    ctx.strokeStyle = solved ? '#22c55e' : '#ef4444';
     ctx.lineWidth = 5;
-    ctx.shadowColor = solved ? '#34d399' : '#ff4d8d';
+    ctx.shadowColor = solved ? '#22c55e' : '#ef4444';
     ctx.shadowBlur = solved ? 18 : 10;
     ctx.beginPath();
     ctx.moveTo(originX + boardW, ty);
     ctx.lineTo(tx - 12, ty);
     ctx.stroke();
 
-    ctx.fillStyle = solved ? '#34d399' : '#ff4d8d';
+    ctx.fillStyle = solved ? '#22c55e' : '#ef4444';
     ctx.beginPath();
     ctx.arc(tx, ty, 15, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#050505';
     ctx.font = '700 13px sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -574,12 +574,12 @@ class CircuitMode {
         const pad = 4;
 
         ctx.save();
-        ctx.fillStyle = tile.powered ? 'rgba(34, 211, 238, 0.13)' : 'rgba(255, 255, 255, 0.04)';
+        ctx.fillStyle = tile.powered ? 'rgba(250, 204, 21, 0.14)' : 'rgba(255, 255, 255, 0.04)';
         ctx.strokeStyle = solved && tile.powered
-          ? '#34d399'
+          ? '#22c55e'
           : tile.powered
-            ? 'rgba(34, 211, 238, 0.55)'
-            : 'rgba(255, 255, 255, 0.12)';
+            ? 'rgba(250, 204, 21, 0.6)'
+            : 'rgba(255, 255, 255, 0.14)';
         ctx.lineWidth = 1.5;
         ctx.beginPath();
         ctx.roundRect(x + pad, y + pad, cell - pad * 2, cell - pad * 2, 10);
@@ -588,7 +588,7 @@ class CircuitMode {
 
         // Draw wires from center to open ports
         const dirs = this.getOpenDirs(tile);
-        const wireColor = solved && tile.powered ? '#34d399' : tile.powered ? '#22d3ee' : '#8b5cf6';
+        const wireColor = solved && tile.powered ? '#22c55e' : tile.powered ? '#facc15' : '#ef4444';
         ctx.strokeStyle = wireColor;
         ctx.lineWidth = Math.max(5, Math.round(cell * 0.13));
         ctx.lineCap = 'round';
@@ -650,7 +650,7 @@ class BlocksMode {
   spawnWave() {
     const rows = 4;
     const cols = 7;
-    const colors = ['#fbbf24', '#ff4d8d', '#a78bfa', '#22d3ee'];
+    const colors = ['#facc15', '#ef4444', '#22c55e', '#fde047'];
     const pts = [200, 150, 120, 100];
     this.blocks = [];
 
@@ -807,7 +807,7 @@ class BlocksMode {
 
     // Wave cleared!
     if (this.blocks.length === 0) {
-      h.addScore(400, h.width / 2, h.height / 2, '#34d399', true);
+      h.addScore(400, h.width / 2, h.height / 2, '#22c55e', true);
       h.sound.playChord();
       this.spawnWave();
     }
@@ -835,9 +835,9 @@ class BlocksMode {
 
     // Energy Ball
     ctx.save();
-    ctx.shadowColor = '#ffffff';
+    ctx.shadowColor = '#facc15';
     ctx.shadowBlur = 16;
-    ctx.fillStyle = '#ffffff';
+    ctx.fillStyle = '#fef08a';
     ctx.beginPath();
     ctx.arc(this.ball.x, this.ball.y, this.ball.r, 0, Math.PI * 2);
     ctx.fill();
@@ -1018,7 +1018,7 @@ class LadderMode {
       if (Math.hypot(p.x - item.x, playerY - 12 - iy) < 26) {
         this.collectibles.splice(i, 1);
         const pts = (item.isStar ? 240 : 110) * (item.floor + 1);
-        h.addScore(pts, item.x, iy - 10, item.isStar ? '#fbbf24' : '#22d3ee', item.isStar);
+        h.addScore(pts, item.x, iy - 10, item.isStar ? '#facc15' : '#22c55e', item.isStar);
         this.spawnCollectible();
       }
     }
@@ -1052,9 +1052,9 @@ class LadderMode {
     for (let f = 0; f < this.floors; f++) {
       const y = this.getFloorY(f);
       ctx.save();
-      ctx.strokeStyle = f === this.floors - 1 ? '#fbbf24' : 'rgba(139, 92, 246, 0.7)';
+      ctx.strokeStyle = f === this.floors - 1 ? '#facc15' : '#ef4444';
       ctx.lineWidth = 4;
-      ctx.shadowColor = f === this.floors - 1 ? '#fbbf24' : '#8b5cf6';
+      ctx.shadowColor = f === this.floors - 1 ? '#facc15' : '#ef4444';
       ctx.shadowBlur = 10;
       ctx.beginPath();
       ctx.moveTo(16, y);
@@ -1069,9 +1069,9 @@ class LadderMode {
       const yBot = this.getFloorY(lad.floor);
       const yTop = this.getFloorY(lad.floor + 1);
       ctx.save();
-      ctx.strokeStyle = '#22d3ee';
+      ctx.strokeStyle = '#22c55e';
       ctx.lineWidth = 2.5;
-      ctx.shadowColor = '#22d3ee';
+      ctx.shadowColor = '#22c55e';
       ctx.shadowBlur = 8;
       ctx.beginPath();
       ctx.moveTo(lx - 11, yBot);
@@ -1090,13 +1090,13 @@ class LadderMode {
     for (const item of this.collectibles) {
       const iy = this.getFloorY(item.floor) - 15;
       ctx.save();
-      ctx.fillStyle = item.isStar ? '#fbbf24' : '#22d3ee';
+      ctx.fillStyle = item.isStar ? '#facc15' : '#22c55e';
       ctx.shadowColor = ctx.fillStyle;
       ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(item.x, iy, 12, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = item.isStar ? '#1f1600' : '#ffffff';
+      ctx.fillStyle = '#050505';
       ctx.font = '700 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -1108,13 +1108,13 @@ class LadderMode {
     for (const s of this.sparks) {
       const sy = this.getFloorY(s.floor) - 10;
       ctx.save();
-      ctx.fillStyle = '#ff4d8d';
-      ctx.shadowColor = '#ff4d8d';
+      ctx.fillStyle = '#ef4444';
+      ctx.shadowColor = '#ef4444';
       ctx.shadowBlur = 14;
       ctx.beginPath();
       ctx.arc(s.x, sy, 10, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#fff';
+      ctx.fillStyle = '#fef08a';
       ctx.font = '700 11px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -1127,13 +1127,13 @@ class LadderMode {
     const py = this.getFloorY(p.climbing ? p.climbProgress : p.floor) - 13;
     if (p.invuln <= 0 || Math.floor(p.invuln * 14) % 2 === 0) {
       ctx.save();
-      ctx.fillStyle = '#34d399';
-      ctx.shadowColor = '#34d399';
+      ctx.fillStyle = '#facc15';
+      ctx.shadowColor = '#facc15';
       ctx.shadowBlur = 16;
       ctx.beginPath();
       ctx.arc(p.x, py, 13, 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#08120e';
+      ctx.fillStyle = '#050505';
       ctx.font = '700 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
@@ -1194,7 +1194,7 @@ class TargetMode {
         }
         const bullseye = dist <= t.r * 0.42;
         const pts = (t.isGold ? 260 : 120) + (bullseye ? 110 : 0);
-        const color = bullseye || t.isGold ? '#fbbf24' : '#22d3ee';
+        const color = bullseye || t.isGold ? '#facc15' : '#22c55e';
         h.addScore(pts, t.x, t.y - 10, color, bullseye || t.isGold, bullseye ? `BULLSEYE +` : '+');
         return;
       }
@@ -1203,7 +1203,7 @@ class TargetMode {
     // Clicked empty background
     h.combo = 0;
     h.sound.playClick();
-    h.addPopup(x, y - 8, 'MISS', '#a1a6c2');
+    h.addPopup(x, y - 8, 'MISS', '#ef4444');
   }
 
   onUpdate(dt) {
@@ -1227,7 +1227,7 @@ class TargetMode {
   onDraw(ctx) {
     for (const t of this.targets) {
       const ratio = Math.max(0.15, t.life / t.maxLife);
-      const color = t.isDecoy ? '#ff4d8d' : t.isGold ? '#fbbf24' : '#22d3ee';
+      const color = t.isDecoy ? '#ef4444' : t.isGold ? '#facc15' : '#22c55e';
 
       ctx.save();
       ctx.translate(t.x, t.y);
@@ -1242,7 +1242,7 @@ class TargetMode {
       ctx.stroke();
 
       // Main ring
-      ctx.fillStyle = t.isDecoy ? 'rgba(255, 77, 141, 0.22)' : 'rgba(34, 211, 238, 0.16)';
+      ctx.fillStyle = t.isDecoy ? 'rgba(239, 68, 68, 0.22)' : 'rgba(34, 197, 94, 0.16)';
       ctx.beginPath();
       ctx.arc(0, 0, t.r, 0, Math.PI * 2);
       ctx.fill();
@@ -1250,13 +1250,13 @@ class TargetMode {
 
       // Center bullseye or X
       if (t.isDecoy) {
-        ctx.fillStyle = '#ff4d8d';
+        ctx.fillStyle = '#ef4444';
         ctx.font = '700 18px sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('✕', 0, 1);
       } else {
-        ctx.fillStyle = t.isGold ? '#fbbf24' : '#ff4d8d';
+        ctx.fillStyle = t.isGold ? '#facc15' : '#ef4444';
         ctx.beginPath();
         ctx.arc(0, 0, t.r * 0.36, 0, Math.PI * 2);
         ctx.fill();
@@ -1301,7 +1301,7 @@ class ArcadeHost {
       y: Math.random(),
       r: 3 + Math.random() * 5,
       speed: 0.03 + Math.random() * 0.05,
-      color: ['#22d3ee', '#8b5cf6', '#ff4d8d'][Math.floor(Math.random() * 3)],
+      color: ['#ef4444', '#facc15', '#22c55e'][Math.floor(Math.random() * 3)],
       alpha: 0.14 + Math.random() * 0.18,
     }));
 
@@ -1423,7 +1423,7 @@ class ArcadeHost {
     this.emitHud();
   }
 
-  addScore(basePoints, x, y, color = '#22d3ee', boost = false, prefix = '+') {
+  addScore(basePoints, x, y, color = '#22c55e', boost = false, prefix = '+') {
     this.combo += 1;
     this.bestCombo = Math.max(this.bestCombo, this.combo);
     this.extraCount += 1;
@@ -1440,8 +1440,8 @@ class ArcadeHost {
     this.lives -= 1;
     this.shakeTime = 0.24;
     this.sound.playHitBad();
-    this.spawnBurst(x, y, '#ff4d8d', 16);
-    this.addPopup(x, y - 14, label, '#ff4d8d');
+    this.spawnBurst(x, y, '#ef4444', 16);
+    this.addPopup(x, y - 14, label, '#ef4444');
     if (this.lives <= 0) {
       this.endGame('lives');
     }
@@ -1474,17 +1474,17 @@ class ArcadeHost {
     const py = this.height - padOffset - height / 2;
 
     ctx.save();
-    ctx.shadowColor = fever ? '#fbbf24' : '#22d3ee';
+    ctx.shadowColor = fever ? '#facc15' : '#22c55e';
     ctx.shadowBlur = fever ? 22 : 14;
     const grad = ctx.createLinearGradient(px, py, px + width, py);
     if (fever) {
-      grad.addColorStop(0, '#fbbf24');
-      grad.addColorStop(0.5, '#ff4d8d');
-      grad.addColorStop(1, '#22d3ee');
+      grad.addColorStop(0, '#facc15');
+      grad.addColorStop(0.5, '#ef4444');
+      grad.addColorStop(1, '#22c55e');
     } else {
-      grad.addColorStop(0, '#8b5cf6');
-      grad.addColorStop(0.5, '#22d3ee');
-      grad.addColorStop(1, '#ff4d8d');
+      grad.addColorStop(0, '#ef4444');
+      grad.addColorStop(0.5, '#facc15');
+      grad.addColorStop(1, '#22c55e');
     }
     ctx.fillStyle = grad;
     ctx.beginPath();
