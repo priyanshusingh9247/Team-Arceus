@@ -1474,27 +1474,25 @@ class ArcadeHost {
     const py = this.height - padOffset - height / 2;
 
     ctx.save();
-    ctx.shadowColor = fever ? '#facc15' : '#22c55e';
-    ctx.shadowBlur = fever ? 22 : 14;
-    const grad = ctx.createLinearGradient(px, py, px + width, py);
-    if (fever) {
-      grad.addColorStop(0, '#facc15');
-      grad.addColorStop(0.5, '#ef4444');
-      grad.addColorStop(1, '#22c55e');
-    } else {
-      grad.addColorStop(0, '#ef4444');
-      grad.addColorStop(0.5, '#facc15');
-      grad.addColorStop(1, '#22c55e');
-    }
-    ctx.fillStyle = grad;
     ctx.beginPath();
-    ctx.roundRect(px, py, width, height, 999);
-    ctx.fill();
+    ctx.roundRect(px, py, width, height, 8);
+    ctx.clip();
 
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+    const seg = width / 3;
+    ctx.fillStyle = fever ? '#facc15' : '#ef4444';
+    ctx.fillRect(px, py, seg, height);
+    ctx.fillStyle = fever ? '#22c55e' : '#facc15';
+    ctx.fillRect(px + seg, py, seg, height);
+    ctx.fillStyle = fever ? '#ef4444' : '#22c55e';
+    ctx.fillRect(px + seg * 2, py, width - seg * 2, height);
+    ctx.restore();
+
+    ctx.save();
+    ctx.strokeStyle = fever ? '#facc15' : '#000000';
+    ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.roundRect(px + 10, py + 3, width - 20, 4, 999);
-    ctx.fill();
+    ctx.roundRect(px, py, width, height, 8);
+    ctx.stroke();
     ctx.restore();
   }
 
