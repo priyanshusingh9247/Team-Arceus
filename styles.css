@@ -1,8 +1,10 @@
 :root {
-  --black: #000000;
-  --red: #ef4444;
-  --yellow: #facc15;
-  --green: #22c55e;
+  --cream: #fff7ec;
+  --cream-soft: #ffefd6;
+  --strawberry: #d9264e;
+  --berry-dark: #4a0e1b;
+  --marmalade: #f27405;
+  --marmalade-deep: #b84d00;
   --radius-lg: 16px;
   --radius-md: 10px;
   --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
@@ -20,8 +22,8 @@ html,
 body {
   height: 100dvh;
   max-height: 100dvh;
-  background-color: var(--black);
-  color: var(--yellow);
+  background-color: var(--cream);
+  color: var(--berry-dark);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
@@ -61,7 +63,7 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
-  color: var(--yellow);
+  color: var(--berry-dark);
 }
 
 .eq-bars {
@@ -77,10 +79,10 @@ body {
   animation: eqPulse 1.1s ease-in-out infinite;
 }
 
-.eq-bars span:nth-child(1) { height: 8px; background: var(--red); animation-delay: 0s; }
-.eq-bars span:nth-child(2) { height: 16px; background: var(--yellow); animation-delay: 0.2s; }
-.eq-bars span:nth-child(3) { height: 11px; background: var(--green); animation-delay: 0.4s; }
-.eq-bars span:nth-child(4) { height: 14px; background: var(--red); animation-delay: 0.15s; }
+.eq-bars span:nth-child(1) { height: 8px; background: var(--strawberry); animation-delay: 0s; }
+.eq-bars span:nth-child(2) { height: 16px; background: var(--marmalade); animation-delay: 0.2s; }
+.eq-bars span:nth-child(3) { height: 11px; background: var(--berry-dark); animation-delay: 0.4s; }
+.eq-bars span:nth-child(4) { height: 14px; background: var(--strawberry); animation-delay: 0.15s; }
 
 @keyframes eqPulse {
   0%, 100% { transform: scaleY(0.55); }
@@ -92,11 +94,11 @@ body {
   font-weight: 700;
   font-size: 1.28rem;
   letter-spacing: -0.02em;
-  color: var(--yellow);
+  color: var(--berry-dark);
 }
 
 .brand-dot {
-  color: var(--red);
+  color: var(--strawberry);
 }
 
 .topbar-actions {
@@ -111,19 +113,19 @@ body {
   gap: 7px;
   padding: 6px 12px;
   border-radius: 999px;
-  background-color: var(--black);
-  border: 2px solid var(--green);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--marmalade);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--green);
+  color: var(--marmalade-deep);
 }
 
 .chain-pill-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: var(--green);
+  background-color: var(--strawberry);
 }
 
 .icon-btn {
@@ -132,9 +134,9 @@ body {
   gap: 5px;
   padding: 6px 11px;
   border-radius: 999px;
-  background-color: var(--black);
-  border: 2px solid var(--yellow);
-  color: var(--yellow);
+  background-color: var(--cream);
+  border: 2px solid var(--berry-dark);
+  color: var(--berry-dark);
   font-family: var(--font-sans);
   font-size: 0.8rem;
   font-weight: 700;
@@ -142,25 +144,25 @@ body {
 }
 
 .icon-btn:hover {
-  background-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--berry-dark);
+  color: var(--cream);
 }
 
 .waitlist-jump-btn {
   padding: 7px 14px;
   border-radius: 999px;
-  border: 2px solid var(--red);
-  background-color: var(--red);
-  color: var(--black);
+  border: 2px solid var(--strawberry);
+  background-color: var(--strawberry);
+  color: var(--cream);
   font-size: 0.82rem;
   font-weight: 700;
   cursor: pointer;
 }
 
 .waitlist-jump-btn:hover {
-  background-color: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--marmalade);
+  border-color: var(--marmalade);
+  color: var(--cream);
 }
 
 /* Main shell */
@@ -183,8 +185,8 @@ body {
   margin-bottom: 8px;
   padding: 8px 14px;
   border-radius: var(--radius-md);
-  background-color: var(--black);
-  border: 2px solid var(--red);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--strawberry);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -194,12 +196,12 @@ body {
 .challenge-badge {
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: var(--red);
+  background-color: var(--strawberry);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.05em;
-  color: var(--black);
+  color: var(--cream);
 }
 
 .challenge-copy {
@@ -210,7 +212,7 @@ body {
 .challenge-headline {
   font-weight: 700;
   font-size: 0.95rem;
-  color: var(--yellow);
+  color: var(--berry-dark);
 }
 
 .challenge-trail {
@@ -219,16 +221,17 @@ body {
   flex-wrap: wrap;
   gap: 6px;
   font-size: 0.78rem;
-  color: var(--green);
+  color: var(--marmalade-deep);
 }
 
 .trail-chip {
   padding: 2px 8px;
   border-radius: 999px;
-  background-color: var(--black);
-  border: 1px solid var(--green);
-  color: var(--green);
+  background-color: var(--cream);
+  border: 1px solid var(--marmalade);
+  color: var(--marmalade-deep);
   font-family: var(--font-mono);
+  font-weight: 600;
 }
 
 /* Game HUD + Canvas */
@@ -259,9 +262,9 @@ body {
   flex-shrink: 0;
   padding: 6px 13px;
   border-radius: 999px;
-  border: 2px solid var(--green);
-  background-color: var(--black);
-  color: var(--green);
+  border: 2px solid var(--marmalade);
+  background-color: var(--cream);
+  color: var(--marmalade-deep);
   font-family: var(--font-display);
   font-size: 0.82rem;
   font-weight: 700;
@@ -270,14 +273,14 @@ body {
 }
 
 .game-tab:hover {
-  border-color: var(--yellow);
-  color: var(--yellow);
+  border-color: var(--strawberry);
+  color: var(--strawberry);
 }
 
 .game-tab.active {
-  color: var(--black);
-  border-color: var(--yellow);
-  background-color: var(--yellow);
+  color: var(--cream);
+  border-color: var(--strawberry);
+  background-color: var(--strawberry);
 }
 
 .game-header-row {
@@ -301,8 +304,8 @@ body {
   gap: 7px;
   padding: 6px 12px;
   border-radius: 10px;
-  background-color: var(--black);
-  border: 2px solid var(--yellow);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--strawberry);
 }
 
 .hud-label {
@@ -310,18 +313,18 @@ body {
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--green);
+  color: var(--marmalade-deep);
 }
 
 .hud-value {
   font-family: var(--font-mono);
   font-weight: 700;
   font-size: 1rem;
-  color: var(--yellow);
+  color: var(--berry-dark);
 }
 
 .hud-combo {
-  color: var(--green);
+  color: var(--strawberry);
 }
 
 .hud-hearts {
@@ -330,17 +333,17 @@ body {
   gap: 5px;
   padding: 6px 12px;
   border-radius: 10px;
-  background-color: var(--black);
-  border: 2px solid var(--red);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--strawberry);
 }
 
 .heart {
   font-size: 1.05rem;
-  color: #333333;
+  color: #e6cbb3;
 }
 
 .heart.active {
-  color: var(--red);
+  color: var(--strawberry);
 }
 
 .canvas-stage {
@@ -350,8 +353,8 @@ body {
   min-height: 220px;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  background-color: var(--black);
-  border: 2px solid var(--yellow);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--strawberry);
   touch-action: none;
   user-select: none;
 }
@@ -360,14 +363,14 @@ body {
   width: 100%;
   height: 100%;
   display: block;
-  background-color: var(--black);
+  background-color: var(--cream-soft);
 }
 
 /* Overlays inside the game stage */
 .stage-overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: rgba(255, 247, 236, 0.94);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -379,8 +382,8 @@ body {
 .overlay-card {
   width: 100%;
   max-width: 510px;
-  background-color: var(--black);
-  border: 2px solid var(--red);
+  background-color: var(--cream);
+  border: 2px solid var(--strawberry);
   border-radius: 16px;
   padding: 22px 20px;
   text-align: center;
@@ -395,8 +398,8 @@ body {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
-  color: var(--black);
-  background-color: var(--green);
+  color: var(--cream);
+  background-color: var(--marmalade);
   margin-bottom: 10px;
 }
 
@@ -405,24 +408,24 @@ body {
   font-size: clamp(2rem, 4.5vw, 2.8rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  color: var(--yellow);
+  color: var(--strawberry);
   margin-bottom: 8px;
 }
 
 .game-subtitle {
   font-size: 0.95rem;
   line-height: 1.5;
-  color: var(--yellow);
+  color: var(--berry-dark);
   margin-bottom: 16px;
 }
 
 .hl-cyan {
-  color: var(--green);
+  color: var(--marmalade-deep);
   font-weight: 700;
 }
 
 .hl-pink {
-  color: var(--red);
+  color: var(--strawberry);
   font-weight: 700;
 }
 
@@ -437,11 +440,11 @@ body {
 .controls-hint span {
   padding: 5px 10px;
   border-radius: 8px;
-  background-color: var(--black);
-  border: 1px solid var(--green);
+  background-color: var(--cream-soft);
+  border: 1px solid var(--marmalade);
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--green);
+  font-weight: 700;
+  color: var(--berry-dark);
 }
 
 /* Solid Buttons */
@@ -452,9 +455,9 @@ body {
   gap: 8px;
   padding: 12px 24px;
   border-radius: 12px;
-  border: 2px solid var(--red);
-  background-color: var(--red);
-  color: var(--black);
+  border: 2px solid var(--strawberry);
+  background-color: var(--strawberry);
+  color: var(--cream);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
@@ -462,17 +465,17 @@ body {
 }
 
 .primary-btn:hover {
-  background-color: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--marmalade);
+  border-color: var(--marmalade);
+  color: var(--cream);
 }
 
 .secondary-btn {
   padding: 10px 16px;
   border-radius: 10px;
-  border: 2px solid var(--green);
-  background-color: var(--green);
-  color: var(--black);
+  border: 2px solid var(--marmalade);
+  background-color: var(--marmalade);
+  color: var(--cream);
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
@@ -480,25 +483,25 @@ body {
 }
 
 .secondary-btn:hover {
-  background-color: var(--yellow);
-  border-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--strawberry);
+  border-color: var(--strawberry);
+  color: var(--cream);
 }
 
 .ghost-btn {
   padding: 10px 18px;
   border-radius: 10px;
-  border: 2px solid var(--yellow);
-  background-color: var(--black);
-  color: var(--yellow);
+  border: 2px solid var(--berry-dark);
+  background-color: var(--cream);
+  color: var(--berry-dark);
   font-weight: 700;
   font-size: 0.88rem;
   cursor: pointer;
 }
 
 .ghost-btn:hover {
-  background-color: var(--yellow);
-  color: var(--black);
+  background-color: var(--berry-dark);
+  color: var(--cream);
 }
 
 .small-btn {
@@ -510,26 +513,26 @@ body {
   flex: 1;
   padding: 10px 14px;
   border-radius: 10px;
-  border: 2px solid var(--green);
-  background-color: var(--green);
-  color: var(--black);
+  border: 2px solid var(--marmalade);
+  background-color: var(--marmalade);
+  color: var(--cream);
   font-weight: 700;
   font-size: 0.86rem;
   cursor: pointer;
 }
 
 .whatsapp-btn:hover {
-  background-color: var(--yellow);
-  border-color: var(--yellow);
+  background-color: var(--strawberry);
+  border-color: var(--strawberry);
 }
 
 .native-share-btn {
   flex: 1;
   padding: 10px 14px;
   border-radius: 10px;
-  border: 2px solid var(--yellow);
-  background-color: var(--yellow);
-  color: var(--black);
+  border: 2px solid var(--strawberry);
+  background-color: var(--strawberry);
+  color: var(--cream);
   font-weight: 700;
   font-size: 0.86rem;
   cursor: pointer;
@@ -545,19 +548,19 @@ body {
   font-family: var(--font-display);
   font-size: 2.3rem;
   line-height: 1.05;
-  color: var(--yellow);
+  color: var(--strawberry);
   margin-bottom: 4px;
 }
 
 .result-score-line small {
   font-size: 1rem;
-  color: var(--green);
-  font-weight: 600;
+  color: var(--marmalade-deep);
+  font-weight: 700;
 }
 
 .result-verdict {
   font-size: 0.92rem;
-  color: var(--green);
+  color: var(--berry-dark);
   font-weight: 600;
   margin-bottom: 8px;
 }
@@ -567,12 +570,12 @@ body {
   justify-content: center;
   gap: 16px;
   font-size: 0.8rem;
-  color: var(--green);
+  color: var(--marmalade-deep);
   margin-bottom: 14px;
 }
 
 .mini-stats strong {
-  color: var(--yellow);
+  color: var(--strawberry);
   font-family: var(--font-mono);
 }
 
@@ -585,8 +588,8 @@ body {
   margin-bottom: 16px;
   padding: 10px 12px;
   border-radius: 12px;
-  background-color: var(--black);
-  border: 2px solid var(--green);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--marmalade);
 }
 
 .relay-node {
@@ -605,14 +608,14 @@ body {
   font-family: var(--font-mono);
   font-size: 0.76rem;
   font-weight: 700;
-  background-color: var(--black);
-  color: var(--yellow);
-  border: 2px solid var(--yellow);
+  background-color: var(--cream);
+  color: var(--berry-dark);
+  border: 2px solid var(--marmalade);
 }
 
 .node-lbl {
   font-size: 0.68rem;
-  color: var(--yellow);
+  color: var(--berry-dark);
   max-width: 58px;
   white-space: nowrap;
   overflow: hidden;
@@ -620,43 +623,43 @@ body {
 }
 
 .relay-node.done .node-num {
-  background-color: var(--green);
-  border-color: var(--green);
-  color: var(--black);
+  background-color: var(--marmalade);
+  border-color: var(--marmalade);
+  color: var(--cream);
 }
 
 .relay-node.active .node-num {
-  background-color: var(--red);
-  border-color: var(--red);
-  color: var(--black);
+  background-color: var(--strawberry);
+  border-color: var(--strawberry);
+  color: var(--cream);
 }
 
 .relay-node.active .node-lbl {
-  color: var(--red);
+  color: var(--strawberry);
   font-weight: 700;
 }
 
 .relay-line {
   width: 24px;
   height: 2px;
-  background-color: var(--yellow);
+  background-color: #e6cbb3;
   margin-bottom: 14px;
 }
 
 .relay-line.filled {
-  background-color: var(--green);
+  background-color: var(--marmalade);
 }
 
 /* Share Panel */
 .share-panel,
 .waitlist-panel {
-  border-top: 2px solid var(--yellow);
+  border-top: 2px solid var(--marmalade);
   padding-top: 14px;
 }
 
 .panel-instruction {
   font-size: 0.9rem;
-  color: var(--yellow);
+  color: var(--berry-dark);
   margin-bottom: 10px;
 }
 
@@ -671,23 +674,24 @@ input[type="email"] {
   width: 100%;
   padding: 10px 12px;
   border-radius: 10px;
-  border: 2px solid var(--yellow);
-  background-color: var(--black);
-  color: var(--yellow);
+  border: 2px solid var(--marmalade);
+  background-color: var(--cream);
+  color: var(--berry-dark);
   font-family: var(--font-sans);
   font-size: 0.9rem;
+  font-weight: 600;
   outline: none;
 }
 
 input[type="text"]::placeholder,
 input[type="email"]::placeholder {
-  color: var(--green);
-  opacity: 0.8;
+  color: var(--marmalade-deep);
+  opacity: 0.75;
 }
 
 input[type="text"]:focus,
 input[type="email"]:focus {
-  border-color: var(--green);
+  border-color: var(--strawberry);
 }
 
 .share-actions {
@@ -699,8 +703,8 @@ input[type="email"]:focus {
 .share-feedback {
   padding: 7px 10px;
   border-radius: 8px;
-  background-color: var(--green);
-  color: var(--black);
+  background-color: var(--marmalade);
+  color: var(--cream);
   font-weight: 700;
   font-size: 0.8rem;
   margin-bottom: 8px;
@@ -717,20 +721,20 @@ input[type="email"]:focus {
 .text-link-btn {
   background: none;
   border: none;
-  color: var(--green);
+  color: var(--marmalade-deep);
   font-size: 0.8rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .text-link-btn:hover {
-  color: var(--yellow);
+  color: var(--strawberry);
 }
 
 .highlight-link {
-  color: var(--yellow);
+  color: var(--strawberry);
   font-weight: 700;
 }
 
@@ -739,11 +743,11 @@ input[type="email"]:focus {
   margin-bottom: 12px;
   padding: 10px;
   border-radius: 10px;
-  background-color: var(--black);
-  border: 2px solid var(--yellow);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--marmalade);
   text-align: left;
   font-size: 0.8rem;
-  color: var(--green);
+  color: var(--berry-dark);
 }
 
 .lb-title {
@@ -751,7 +755,7 @@ input[type="email"]:focus {
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: var(--yellow);
+  color: var(--strawberry);
   margin-bottom: 6px;
 }
 
@@ -759,7 +763,7 @@ input[type="email"]:focus {
   display: flex;
   justify-content: space-between;
   padding: 3px 0;
-  border-bottom: 1px solid #222222;
+  border-bottom: 1px solid #f0d8bd;
 }
 
 .lb-row:last-child {
@@ -770,17 +774,17 @@ input[type="email"]:focus {
   font-family: var(--font-display);
   font-size: 1.15rem;
   line-height: 1.3;
-  color: var(--yellow);
+  color: var(--berry-dark);
   margin-bottom: 6px;
 }
 
 .brand-inline {
-  color: var(--red);
+  color: var(--strawberry);
 }
 
 .waitlist-ask-sub {
   font-size: 0.84rem;
-  color: var(--green);
+  color: var(--marmalade-deep);
   margin-bottom: 14px;
 }
 
@@ -800,9 +804,9 @@ input[type="email"]:focus {
 .waitlist-success {
   padding: 12px;
   border-radius: 12px;
-  background-color: var(--black);
-  border: 2px solid var(--green);
-  color: var(--green);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--strawberry);
+  color: var(--berry-dark);
 }
 
 .success-badge {
@@ -810,8 +814,8 @@ input[type="email"]:focus {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  background-color: var(--green);
-  color: var(--black);
+  background-color: var(--marmalade);
+  color: var(--cream);
   padding: 3px 8px;
   border-radius: 999px;
   margin-bottom: 6px;
@@ -819,7 +823,7 @@ input[type="email"]:focus {
 
 .waitlist-success p {
   font-size: 0.88rem;
-  color: var(--yellow);
+  color: var(--berry-dark);
   margin-bottom: 12px;
 }
 
@@ -834,7 +838,7 @@ input[type="email"]:focus {
   margin-top: 12px;
 }
 
-/* Short Promotion Line beneath the game (Solid colors) */
+/* Short Promotion Line beneath the game (Solid Strawberry, Cream, Marmalade) */
 .promo-strip {
   flex-shrink: 0;
   display: flex;
@@ -842,36 +846,36 @@ input[type="email"]:focus {
   gap: 10px;
   padding: 9px 14px;
   border-radius: 14px;
-  background-color: var(--black);
-  border: 2px solid var(--green);
+  background-color: var(--cream-soft);
+  border: 2px solid var(--marmalade);
 }
 
 .promo-pill {
   flex-shrink: 0;
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: var(--red);
-  border: 2px solid var(--red);
+  background-color: var(--strawberry);
+  border: 2px solid var(--strawberry);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.78rem;
-  color: var(--black);
+  color: var(--cream);
   text-decoration: none;
 }
 
 .promo-pill:hover {
-  background-color: var(--yellow);
-  border-color: var(--yellow);
+  background-color: var(--marmalade);
+  border-color: var(--marmalade);
 }
 
 .promo-brand-link {
-  color: var(--yellow);
+  color: var(--strawberry);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 .promo-brand-link:hover {
-  color: var(--red);
+  color: var(--marmalade-deep);
 }
 
 .link-btn {
@@ -884,7 +888,7 @@ input[type="email"]:focus {
 .promo-text {
   flex: 1;
   font-size: 0.86rem;
-  color: var(--green);
+  color: var(--berry-dark);
   line-height: 1.35;
 }
 
@@ -893,18 +897,18 @@ input[type="email"]:focus {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--black);
+  color: var(--cream);
   padding: 4px 10px;
   border-radius: 999px;
-  background-color: var(--yellow);
+  background-color: var(--marmalade);
 }
 
 .promo-text strong {
-  color: var(--yellow);
+  color: var(--strawberry);
 }
 
 .promo-cta {
-  color: var(--red);
+  color: var(--marmalade-deep);
   font-weight: 700;
   text-decoration: underline;
   margin-left: 4px;
@@ -912,7 +916,7 @@ input[type="email"]:focus {
 }
 
 .promo-cta:hover {
-  color: var(--yellow);
+  color: var(--strawberry);
 }
 
 /* Quick Modal */
@@ -920,7 +924,7 @@ input[type="email"]:focus {
   position: fixed;
   inset: 0;
   z-index: 40;
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color: rgba(74, 14, 27, 0.75);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -933,21 +937,21 @@ input[type="email"]:focus {
   max-width: 430px;
   padding: 26px 24px;
   border-radius: 16px;
-  background-color: var(--black);
-  border: 2px solid var(--yellow);
+  background-color: var(--cream);
+  border: 2px solid var(--strawberry);
   text-align: center;
 }
 
 .modal-box h2 {
   font-family: var(--font-display);
   font-size: 1.45rem;
-  color: var(--yellow);
+  color: var(--strawberry);
   margin-bottom: 6px;
 }
 
 .modal-sub {
   font-size: 0.88rem;
-  color: var(--green);
+  color: var(--berry-dark);
   margin-bottom: 16px;
 }
 
@@ -958,16 +962,16 @@ input[type="email"]:focus {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  border: 2px solid var(--red);
-  background-color: var(--black);
-  color: var(--red);
+  border: 2px solid var(--strawberry);
+  background-color: var(--cream);
+  color: var(--strawberry);
   font-weight: 700;
   cursor: pointer;
 }
 
 .modal-close:hover {
-  background-color: var(--red);
-  color: var(--black);
+  background-color: var(--strawberry);
+  color: var(--cream);
 }
 
 /* Responsive */
