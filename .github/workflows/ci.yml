@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  syntax-and-privacy:
+    name: JS, HTML & Privacy Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify no private or secret files are tracked
+        run: |
+          if git ls-files | grep -iE "(^|/)(\.env(\..+)?|local\.properties|google-services\.json|.*\.jks|.*\.keystore|.*\.pem|.*\.key)$" | grep -vE "\.env\.example$"; then
+            echo "::error::Sensitive file detected in git index!"
+            exit 1
+          fi
+          echo "Privacy check passed."
+      - run: node --check app.js && node --check game.js
+      - name: Check index.html essentials
+        run: |
+          test -s index.html
+          grep -q "gameCanvas" index.html
+          grep -q "styles.css" index.html
+          echo "HTML sanity check passed."
